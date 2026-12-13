@@ -7,7 +7,7 @@ class MealProvider extends ChangeNotifier {
   
   final MealService _service = MealService();
   //Botones de categorias
- final List<String> categories=['Seafood', 'chicken', 'Pasta', 'Dessert'];
+ final List<String> categories=['Seafood', 'Chicken', 'Pasta', 'Dessert'];
   String _selectCategory = 'Seafood';
   List<Meal> _meals = [];
   bool _isLoading = false;
