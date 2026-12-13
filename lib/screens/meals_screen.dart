@@ -1,4 +1,4 @@
-
+import 'package:recipe_app/routes/app_routes.dart';
 import 'package:recipe_app/providers/meal_provider.dart';
 import 'package:recipe_app/widgets/category_buttons.dart';
 import 'package:recipe_app/widgets/meal_card.dart';
@@ -37,8 +37,12 @@ Widget _buildContent(MealProvider provider) {
     itemCount: provider.meals.length,
     itemBuilder: (context, index) => GestureDetector(
       onTap: () {
-        debugPrint("Presionó una tarjeta");
-      },
+        Navigator.pushNamed(
+          context,
+          AppRoutes.mealDetail,
+          arguments: provider.meals[index],
+  );
+},
       child: MealCard(meal: provider.meals[index]),
     ),
   );
