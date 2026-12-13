@@ -2,6 +2,8 @@
 import 'package:recipe_app/models/meals_response.dart';
 import 'package:recipe_app/services/meal_service.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import 'package:recipe_app/providers/favorites_provider.dart';
 
 class MealDetailScreen extends StatelessWidget {
   const MealDetailScreen({super.key});
@@ -10,6 +12,8 @@ class MealDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     //Recibir los datos de la receta seleccionada
     final meal = ModalRoute.of(context)?.settings.arguments as Meal?;
+    //Obtener el provider de favoritos
+    final favoritesProvider = context.watch<FavoritesProvider>();
 
     //Verificar si llegaron los datos
     if (meal == null || meal.idMeal == null) {
@@ -59,14 +63,35 @@ class MealDetailScreen extends StatelessWidget {
 
                 SizedBox(height: 16),
 
-                //Mostrar el nombre de la receta
-                Text(
+                
+          //Mostrar el nombre y el boton de favoritos
+          Row(
+            children: [
+              Expanded(
+                child: Text(
                   recipe.strMeal ?? 'Sin nombre',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                ),
+
+          //Boton para agregar o eliminar favoritos
+          IconButton(
+            icon: Icon(
+              favoritesProvider.isFavorite(recipe.idMeal ?? '')
+                ? Icons.favorite
+                : Icons.favorite_border,
+              color: Colors.red,
+            ),
+            onPressed: () async {
+              await favoritesProvider.toggleFavorite(recipe);
+            },
+          ),
+        ],
+      ),
+
 
                 //Mostrar el pais de origen
                 Text(
