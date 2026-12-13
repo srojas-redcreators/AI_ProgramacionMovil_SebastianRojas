@@ -20,4 +20,24 @@ class MealService {
     debugPrint('Comidas recibidas:${meals.length}');
     return meals;
   }
+
+
+  Future<Meal> getMealById(String id) async {
+    final url = Uri.parse('$_baseUrl/lookup.php?i=$id');
+    final response = await http.get(url);
+    debugPrint('Estado:${response.statusCode}');
+
+    if (response.statusCode != 200) {
+      throw Exception('Error${response.statusCode}');
+    }
+
+    final meals = MealsResponse.fromJson(response.body).meals ?? [];
+
+    if (meals.isEmpty) {
+      throw Exception('No se encontro la receta');
+    }
+
+    return meals.first;
+  }
+
 }
