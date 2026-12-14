@@ -32,7 +32,7 @@ class MealsScreen extends StatelessWidget {
       themeProvider.toggleTheme();
       },
     ),
-    
+
     //Boton para acceder a las recetas favoritas
     IconButton(
       icon: Icon(Icons.favorite),
@@ -48,20 +48,57 @@ class MealsScreen extends StatelessWidget {
 ),
       body: Column(
         children: [
-          //Campo para buscar recetas
+          //Formulario para buscar recetas
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Buscar receta...',
-                prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(15),
+            child: Form(
+              child: TextFormField(
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+
+                decoration: InputDecoration(
+                  hintText: 'Buscar receta...',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(15),
+                  ),
                 ),
+
+                //Validar el texto ingresado
+                validator: (value) {
+                  final search = value?.trim() ?? '';
+
+                  //Permitir limpiar el buscador
+                  if (search.isEmpty) {
+                    return null;
+                  }
+
+                  //Validar cantidad minima de caracteres
+                  if (search.length < 2) {
+                    return 'Ingresa al menos 2 caracteres';
+                  }
+
+                  //Validar que contenga alguna letra
+                  if (!RegExp(r'[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]').hasMatch(search)) {
+                    return 'Ingresa un nombre de receta valido';
+                  }
+
+                  return null;
+                },
+
+                //Buscar recetas cuando el texto sea valido
+                onChanged: (value) {
+                  final search = value.trim();
+
+                  if (search.isEmpty) {
+                    provider.searchMeals('');
+                  } else if (
+                    search.length >= 2 &&
+                    RegExp(r'[a-zA-ZáéíóúÁÉÍÓÚñÑüÜ]').hasMatch(search)
+                  ) {
+                    provider.searchMeals(search);
+                  }
+                },
               ),
-              onChanged: (value) {
-                provider.searchMeals(value);
-              },
             ),
           ),
 
