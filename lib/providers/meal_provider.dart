@@ -1,4 +1,3 @@
-
 import 'package:recipe_app/models/meals_response.dart';
 import 'package:recipe_app/services/meal_service.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,13 +11,31 @@ class MealProvider extends ChangeNotifier {
   List<Meal> _meals = [];
   bool _isLoading = false;
   String? _error;
+  //Variable para almacenar el texto de busqueda
+  String _searchQuery = '';
 
   //getter para obtener los datos
 
-  List<Meal> get meals => _meals;
+  //Getter para obtener las recetas filtradas
+  List<Meal> get meals {
+    if (_searchQuery.isEmpty) {
+    return _meals;
+    }
+
+    return _meals.where((meal) {
+    final nombre = meal.strMeal?.toLowerCase() ?? '';
+    return nombre.contains(_searchQuery.toLowerCase());
+    }).toList();
+  }
   bool get isLoading => _isLoading;
   String? get error => _error;
-  String get selectedCategory => _selectCategory;   
+  String get selectedCategory => _selectCategory; 
+
+  //Metodo para buscar recetas por nombre
+    void searchMeals(String query) {
+  _searchQuery = query.trim();
+  notifyListeners();
+    }
 
   //Metodo que va a detectar la categoria
 

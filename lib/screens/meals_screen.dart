@@ -31,8 +31,28 @@ class MealsScreen extends StatelessWidget {
 ),
       body: Column(
         children: [
+          //Campo para buscar recetas
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              decoration: InputDecoration(
+                hintText: 'Buscar receta...',
+                prefixIcon: Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+              ),
+              onChanged: (value) {
+                provider.searchMeals(value);
+              },
+            ),
+          ),
+
+          //Botones de categorias
           CategoryButtons(),
-          Expanded(child: _buildContent(provider))
+
+          //Listado de recetas
+          Expanded(child: _buildContent(provider)),
         ],
       ),
     );
@@ -46,6 +66,13 @@ Widget _buildContent(MealProvider provider) {
 
   if (provider.error != null) {
     return Center(child: Text(provider.error!));
+  }
+
+  //Verificar si existen recetas disponibles
+  if (provider.meals.isEmpty) {
+    return Center(
+      child: Text('No se encontraron recetas'),
+      );
   }
 
   return ListView.builder(
