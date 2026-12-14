@@ -13,7 +13,22 @@ class MealsScreen extends StatelessWidget {
     final provider = context.watch<MealProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: Text('Recetas')),
+      appBar: AppBar(
+  title: Text('Recetas'),
+  actions: [
+    //Boton para acceder a las recetas favoritas
+    IconButton(
+      icon: Icon(Icons.favorite),
+      onPressed: () {
+        //Navegar a la pantalla de favoritos
+        Navigator.pushNamed(
+          context,
+          AppRoutes.favorites,
+        );
+      },
+    ),
+  ],
+),
       body: Column(
         children: [
           CategoryButtons(),
