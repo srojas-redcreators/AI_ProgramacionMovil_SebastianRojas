@@ -64,8 +64,37 @@ Widget _buildContent(MealProvider provider) {
     return Center(child: CircularProgressIndicator());
   }
 
+  //Mostrar mensaje cuando ocurre un error
   if (provider.error != null) {
-    return Center(child: Text(provider.error!));
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+          //Icono de error de conexion
+          Icon(
+            Icons.wifi_off,
+            size: 60,
+            color: Colors.grey,
+          ),
+
+          SizedBox(height: 15),
+
+          //Mensaje de error
+          Text(provider.error!),
+
+          SizedBox(height: 15),
+
+          //Boton para volver a cargar las recetas
+          ElevatedButton.icon(
+            onPressed: () {
+              provider.loadMeals();
+            },
+            icon: Icon(Icons.refresh),
+            label: Text('Reintentar'),
+          ),
+        ],
+      ),
+    );
   }
 
   //Verificar si existen recetas disponibles
