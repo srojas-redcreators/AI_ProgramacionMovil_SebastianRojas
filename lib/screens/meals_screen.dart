@@ -4,6 +4,7 @@ import 'package:recipe_app/widgets/category_buttons.dart';
 import 'package:recipe_app/widgets/meal_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:recipe_app/providers/theme_provider.dart';
 
 class MealsScreen extends StatelessWidget {
   const MealsScreen({super.key});
@@ -12,10 +13,26 @@ class MealsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<MealProvider>();
 
+    //Obtener el provider del tema
+    final themeProvider = context.watch<ThemeProvider>();
+
     return Scaffold(
       appBar: AppBar(
   title: Text('Recetas'),
   actions: [
+    //Boton para cambiar el tema de la aplicacion
+    IconButton(
+      icon: Icon(
+        themeProvider.isDarkMode
+        ? Icons.light_mode
+        : Icons.dark_mode,
+      ),
+      tooltip: 'Cambiar tema',
+      onPressed: () {
+      themeProvider.toggleTheme();
+      },
+    ),
+    
     //Boton para acceder a las recetas favoritas
     IconButton(
       icon: Icon(Icons.favorite),
