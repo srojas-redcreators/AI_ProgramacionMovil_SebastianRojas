@@ -127,3 +127,10 @@ Utilicé ChatGPT como apoyo para desarrollar funcionalidades, entender el códig
 
 ## Link de Repositorio en GitHub
 https://github.com/srojas-redcreators/AI_ProgramacionMovil_SebastianRojas
+
+
+## Descarga de la aplicación
+
+La aplicación fue compilada mediante GitHub Actions y probada en un dispositivo Android.
+
+[Descargar RecipeApp APK](https://github.com/srojas-redcreators/AI_ProgramacionMovil_SebastianRojas/releases/tag/v1.0.0)
